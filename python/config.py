@@ -19,6 +19,8 @@ _DEFAULTS: dict = {
     "signal_stale_seconds": 120,
     "poll_interval_seconds": 15,
     "shared_folder": "./shared",
+    "llm_min_confidence": 0.6,
+    "pip_size": 0.1,
 }
 
 
@@ -37,6 +39,8 @@ class Config:
     signal_stale_seconds: int = 120
     poll_interval_seconds: int = 15
     shared_folder: str = "./shared"
+    llm_min_confidence: float = 0.6
+    pip_size: float = 0.1
 
     @classmethod
     def load(cls, path: str) -> "Config":
