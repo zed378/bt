@@ -29,9 +29,14 @@ class SignalGenerator:
     def run_cycle(self, market_context: dict) -> Signal:
         signal = self._decide(market_context)
         self._write_json(self.shared_folder / "signals.json", self._build_payload(signal, market_context))
+        now = datetime.now(timezone.utc)
         self._write_json(
             self.shared_folder / "heartbeat.json",
-            {"last_seen": _utc_now_iso(), "status": "ok"},
+            {
+                "last_seen": _utc_now_iso(),
+                "last_seen_unix": int(now.timestamp()),
+                "status": "ok",
+            },
         )
         return signal
 
@@ -66,6 +71,7 @@ class SignalGenerator:
             "confidence": signal.confidence,
             "source": signal.source,
             "timestamp": _utc_now_iso(),
+            "timestamp_unix": int(datetime.now(timezone.utc).timestamp()),
             "reasoning": signal.reasoning,
         }
 

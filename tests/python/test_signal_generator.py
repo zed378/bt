@@ -46,6 +46,7 @@ def test_signal_generator_writes_signals_json(tmp_path):
     assert data["price"] == 2650.5
     assert data["confidence"] == 0.8
     assert "timestamp" in data
+    assert isinstance(data["timestamp_unix"], int)
     assert signal.source == "llm"
 
 
@@ -69,6 +70,7 @@ def test_signal_generator_writes_heartbeat(tmp_path):
     hb = json.loads((tmp_path / "heartbeat.json").read_text(encoding="utf-8"))
     assert hb["status"] == "ok"
     assert "last_seen" in hb
+    assert isinstance(hb["last_seen_unix"], int)
 
 
 def test_signals_json_contains_sl_tp_prices_for_buy(tmp_path):

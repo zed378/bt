@@ -13,6 +13,8 @@ risk_max_positions: 1
 
 signal_stale_seconds: 120
 poll_interval_seconds: 15
+# Live mode: harus mengarah ke folder Common Files MT5, misal:
+# C:\Users\<user>\AppData\Roaming\MetaQuotes\Terminal\Common\Files
 shared_folder: ./shared
 llm_min_confidence: 0.6
 pip_size: 0.1
