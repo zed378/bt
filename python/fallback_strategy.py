@@ -32,6 +32,11 @@ def decide(candles: list[dict], config: Config) -> Signal:
     return _make_signal(signal, config, reasoning)
 
 
+def indicators(closes: list[float]) -> tuple[float, float, float]:
+    """Return (RSI, fast MA, slow MA) untuk deret close yang diberikan."""
+    return _rsi(closes, RSI_PERIOD), _sma(closes, FAST_MA), _sma(closes, SLOW_MA)
+
+
 def _make_signal(signal: str, config: Config, reasoning: str) -> Signal:
     return Signal(
         signal=signal,
